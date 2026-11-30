@@ -29,3 +29,34 @@
 .footer{padding:35px max(22px,calc((100% - 1190px)/2));display:flex;align-items:center;justify-content:space-between;gap:30px;background:#fff}.footer strong{font-size:15px}.footer p{color:#8b9aaa;font-size:11px;margin:5px 0 0}.footerLinks{display:flex;flex-wrap:wrap;gap:20px;color:#516579;font-weight:750;font-size:12px}
 @media(max-width:1050px){.heroInner{grid-template-columns:1fr}.heroScene{display:none}.appsGrid{grid-template-columns:repeat(2,1fr)}.how{grid-template-columns:1fr}}
 @media(max-width:700px){.header{width:calc(100% - 30px);min-height:75px;gap:12px}.brand strong{font-size:14px}.brand small{font-size:8px}.brandMark{width:39px;height:39px;font-size:23px}.nav a:not(.backLink){display:none}.backLink{font-size:11px;padding:11px}.hero{margin:0 8px;border-radius:17px}.heroInner{width:calc(100% - 46px);min-height:450px}.heroCopy{padding:67px 0}.heroCopy h1{font-size:clamp(46px,10vw,65px)}.heroLead{font-size:16px}.catalog{width:calc(100% - 26px);padding:68px 0}.sectionHead{grid-template-columns:1fr;gap:16px}.appsGrid{grid-template-columns:1fr}.appCard{min-height:470px}.appDescription{min-height:0}.how{padding-top:70px;padding-bottom:70px}.banner{display:block;padding-top:70px;padding-bottom:70px}.bannerLink{margin-top:28px;white-space:normal}.footer{display:block}.footerLinks{margin-top:22px}}
+
+/* Catalogo applicazioni aggiornato */
+.appCard{min-height:0;padding:24px;gap:0}
+.iconBox{width:88px;height:88px;flex-shrink:0;background:#fff;overflow:hidden}
+.originalIcon{width:88px;height:88px;object-fit:contain;display:block;border-radius:16px}
+.sceneChip img{border-radius:8px;object-fit:contain}
+.category{margin-top:22px}
+.appBody h3{position:relative;z-index:1;font-size:26px}
+.appDescription{min-height:80px}
+.appBottom{align-items:flex-start;flex-wrap:wrap;padding-top:18px}
+.price{font-size:25px}
+.priceDetail{max-width:none;font-size:11px}
+.extraPrice,.trial{display:block;color:#465e71;font-size:12px;font-weight:650;margin-top:8px;line-height:1.5}
+.trial{color:#147a60}
+.storeButton{display:inline-flex;align-items:center;gap:6px;border-radius:8px;padding:11px 14px;background:#0c2944;color:white;font-size:12px;font-weight:800}
+.storeButton:hover{background:#176080}
+.pendingActions{display:flex;flex-wrap:wrap;gap:6px}
+.pendingActions .inactiveLink{white-space:normal;font-size:11px}
+.appResources{display:flex;gap:14px;flex-wrap:wrap;margin-top:16px;font-size:12px;color:#516779;font-weight:700}
+.appResources a{text-decoration:underline;text-underline-offset:3px}
+.cardNumber{top:117px;right:20px;font-size:44px}
+.inactiveSection{margin-top:60px;border-top:1px solid #dce6ec;padding-top:28px}
+.inactiveSection h2{margin:0 0 8px;font-size:25px;letter-spacing:-.03em}
+.inactiveSection>p{font-size:14px;color:#657689;margin-bottom:20px}
+.inactiveCard{background:#f1f4f6;box-shadow:none;min-height:0;filter:saturate(.25)}
+.inactiveCard:hover{transform:none;box-shadow:none}
+.inactiveCard .iconBox{background:var(--tint);width:52px;height:52px;font-size:28px;border-radius:12px}
+.inactiveCard .category{margin-top:15px}
+.inactiveCard .appDescription{min-height:0}
+.inactiveCard .cardNumber{display:none}
+@media(max-width:700px){.appCard{min-height:0}.appDescription{min-height:0}.appBottom{flex-direction:column}.catalog{padding-top:55px}.inactiveCard{min-height:0}}

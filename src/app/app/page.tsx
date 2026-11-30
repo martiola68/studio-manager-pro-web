@@ -1,92 +1,190 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
   title: "Le nostre App | Studio Manager Pro",
-  description: "Scopri MediMemo, FISIO PRO, PrimaNota Pro, Hair Agenda Pro e Il Mio Bilancio. Applicazioni Android semplici, dedicate alla salute, alla professione e alla vita quotidiana.",
+  description: "Scopri IL DOX DIGITALE, Il Mio Bilancio, Scatta & Attacca, SmartFriend, Menulando, MediMemo e Rate Fisco: applicazioni Android per la vita quotidiana.",
   alternates: { canonical: "https://studiomanagerpro.it/app" },
 };
 
 type AppCard = {
-  id: string;
-  nome: string;
-  tipo: string;
-  descrizione: string;
-  caratteristiche: string[];
-  prezzo: string;
-  dettaglio: string;
-  tema: "verde" | "blu" | "viola" | "arancio" | "ciano";
-  simbolo: string;
-  categoria: string;
-  stato: "coming" | "play";
+ id:string; nome:string; tipo:string; categoria:string; descrizione:string;
+ caratteristiche:string[]; prezzo:string; dettaglio:string;
+ tema:"verde"|"blu"|"viola"|"arancio"|"ciano"; stato:"web"|"play"|"inactive";
+ simbolo?:string; store?:string; search?:boolean; privacy?:string; brochure?:string; extra?:string; trial?:string;
 };
-
 const applicazioni: AppCard[] = [
   {
-    id: "medimemo",
-    nome: "MediMemo",
-    tipo: "Salute e benessere",
-    categoria: "PER LA TUA SALUTE",
-    descrizione: "Terapie, promemoria e farmaci organizzati in un unico posto. Controlla le assunzioni, consulta i giorni passati e tieni d'occhio le scorte.",
-    caratteristiche: ["Promemoria delle terapie", "Storico delle assunzioni", "Scorte dei medicinali"],
-    prezzo: "10 €",
-    dettaglio: "all'anno",
-    tema: "verde",
-    simbolo: "✚",
-    stato: "coming",
+    "id": "il-dox-digitale",
+    "nome": "IL DOX DIGITALE",
+    "tipo": "Archivio documenti e scadenze",
+    "categoria": "PER I TUOI DOCUMENTI",
+    "descrizione": "Organizza bollette, multe, imposte, documenti ed esami in faldoni digitali. Ritrova i tuoi file e tieni sotto controllo le scadenze.",
+    "caratteristiche": [
+      "Faldoni, scansioni e allegati",
+      "Ricerca e organizzazione dei documenti",
+      "Scadenze e condivisione"
+    ],
+    "prezzo": "0,99 €/mese",
+    "dettaglio": "9,99 €/anno · abbonamento",
+    "tema": "blu",
+    "stato": "play",
+    "store": "https://play.google.com/store/apps/details?id=it.ildoxdigitale.app",
+    "privacy": "/privacy-il-dox-digitale.html"
   },
   {
-    id: "fisio-pro",
-    nome: "FISIO PRO",
-    tipo: "Fisioterapisti e osteopati",
-    categoria: "PER I PROFESSIONISTI",
-    descrizione: "Dall'agenda alle prestazioni: pazienti, valutazioni e fatture in un gestionale Android pensato per il lavoro quotidiano.",
-    caratteristiche: ["Agenda e pazienti", "Prestazioni e valutazioni", "Fatturazione e report"],
-    prezzo: "50 €",
-    dettaglio: "all'anno · prova di 10 giorni prevista",
-    tema: "blu",
-    simbolo: "✳",
-    stato: "coming",
+    "id": "il-mio-bilancio",
+    "nome": "Il Mio Bilancio",
+    "tipo": "Finanze personali e familiari",
+    "categoria": "PER LE TUE FINANZE",
+    "descrizione": "Controlla conti, entrate, uscite, carte di credito e impegni futuri per conoscere la disponibilità reale.",
+    "caratteristiche": [
+      "Conti, carte e movimenti",
+      "Costi fissi e rate",
+      "Riepiloghi e report"
+    ],
+    "prezzo": "0,99 €/mese",
+    "dettaglio": "9,99 €/anno · nuovo listino previsto",
+    "tema": "ciano",
+    "stato": "play",
+    "store": "https://play.google.com/store/search?q=Il%20Mio%20Bilancio&c=apps",
+    "search": true,
+    "privacy": "/privacy-il-mio-bilancio.html",
+    "brochure": "/il-mio-bilancio/brochure.pdf"
   },
   {
-    id: "primanota-pro",
-    nome: "PrimaNota Pro",
-    tipo: "Amministrazione e contabilità",
-    categoria: "PER IL TUO LAVORO",
-    descrizione: "Registra incassi e pagamenti, controlla banche, carte e contanti e prepara i movimenti da inviare allo studio contabile.",
-    caratteristiche: ["Prima nota offline", "Conti e movimenti", "Esportazioni CSV e PDF"],
-    prezzo: "50 €",
-    dettaglio: "all'anno",
-    tema: "viola",
-    simbolo: "≡",
-    stato: "coming",
+    "id": "scatta-attacca",
+    "nome": "Scatta & Attacca",
+    "tipo": "Album fotografici e fotolibri",
+    "categoria": "PER I TUOI RICORDI",
+    "descrizione": "Trasforma le foto in album personalizzati, crea fotolibri PDF da stampare e condividi i tuoi ricordi.",
+    "caratteristiche": [
+      "Album e cornici tematiche",
+      "Fotolibri PDF da stampare e condividere",
+      "Video Maker opzionale"
+    ],
+    "prezzo": "12,99 €",
+    "dettaglio": "Acquisto una tantum · prezzo di lancio",
+    "extra": "Video Maker opzionale: 4,99 € una tantum",
+    "trial": "12 giorni di prova",
+    "tema": "arancio",
+    "stato": "web",
+    "privacy": "/privacy-scatta-attacca.html"
   },
   {
-    id: "hair-agenda-pro",
-    nome: "Hair Agenda Pro",
-    tipo: "Parrucchieri e saloni",
-    categoria: "PER IL TUO SALONE",
-    descrizione: "L'agenda per organizzare gli appuntamenti in salone, con schede cliente, trattamenti e durata prevista dei servizi.",
-    caratteristiche: ["Agenda appuntamenti", "Anagrafica clienti", "Trattamenti e durata"],
-    prezzo: "50 €",
-    dettaglio: "all'anno",
-    tema: "arancio",
-    simbolo: "✂",
-    stato: "coming",
+    "id": "smartfriend",
+    "nome": "SmartFriend",
+    "tipo": "Lo smartphone, più semplice",
+    "categoria": "PER TUTTI",
+    "descrizione": "Un'interfaccia Android con pulsanti grandi e accesso immediato alle funzioni quotidiane, pensata anche per le persone anziane.",
+    "caratteristiche": [
+      "Telefono e contatti preferiti",
+      "WhatsApp, SMS e app essenziali",
+      "Interfaccia chiara e leggibile"
+    ],
+    "prezzo": "12,99 €",
+    "dettaglio": "Acquisto una tantum",
+    "trial": "14 giorni di prova",
+    "tema": "blu",
+    "stato": "web",
+    "privacy": "/privacy/smartfriend"
   },
   {
-    id: "il-mio-bilancio",
-    nome: "Il Mio Bilancio",
-    tipo: "Finanze personali e familiari",
-    categoria: "PER OGNI GIORNO",
-    descrizione: "Una vista ordinata su conti, entrate, uscite, carte e impegni, per conoscere il saldo reale e la disponibilità prevista.",
-    caratteristiche: ["Saldo e movimenti", "Entrate, costi e impegni", "Riepiloghi e report"],
-    prezzo: "Google Play",
-    dettaglio: "Prezzi e abbonamenti sullo Store",
-    tema: "ciano",
-    simbolo: "€",
-    stato: "play",
+    "id": "menulando",
+    "nome": "Menulando",
+    "tipo": "In cucina senza stress",
+    "categoria": "PER LA TUA CUCINA",
+    "descrizione": "Organizza pranzo e cena per tutta la settimana, personalizza i menù per i commensali e prepara la lista della spesa.",
+    "caratteristiche": [
+      "Menù settimanali e ricette",
+      "Dispensa e lista della spesa",
+      "Piatti personalizzati per persona"
+    ],
+    "prezzo": "9,99 €",
+    "dettaglio": "Acquisto una tantum",
+    "trial": "14 giorni di prova",
+    "tema": "blu",
+    "stato": "web",
+    "privacy": "/privacy-menulando.html"
   },
+  {
+    "id": "medimemo",
+    "nome": "MediMemo",
+    "tipo": "Promemoria quotidiani",
+    "categoria": "PER LA TUA ROUTINE",
+    "descrizione": "Organizza i promemoria delle terapie, registra le assunzioni e tieni traccia delle scorte. Non fornisce diagnosi o consigli medici.",
+    "caratteristiche": [
+      "Promemoria delle terapie",
+      "Storico delle assunzioni",
+      "Scorte dei medicinali"
+    ],
+    "prezzo": "9,99 €",
+    "dettaglio": "Acquisto una tantum · solo web",
+    "tema": "verde",
+    "stato": "web",
+    "privacy": "/privacy-medimemo.html"
+  },
+  {
+    "id": "rate-fisco",
+    "nome": "Rate Fisco – Avvisi e Cartelle",
+    "tipo": "Scadenzario fiscale",
+    "categoria": "PER LE TUE SCADENZE FISCALI",
+    "descrizione": "Organizza avvisi bonari, cartelle, piani di rateizzazione e pagamenti in un unico scadenzario.",
+    "caratteristiche": [
+      "Avvisi, cartelle e rateizzazioni",
+      "Scadenze, pagamenti e residui",
+      "Promemoria e simulazioni"
+    ],
+    "prezzo": "2,50 €/mese",
+    "dettaglio": "25,00 €/anno · abbonamento",
+    "trial": "14 giorni di prova",
+    "tema": "blu",
+    "stato": "play",
+    "store": "https://play.google.com/store/apps/details?id=it.ratefisco.app",
+    "privacy": "/privacy-ratefisco.html"
+  }
+];
+const inattive: AppCard[] = [
+  {
+    "id": "fisio-pro",
+    "nome": "FISIO PRO",
+    "tipo": "Fisioterapisti e osteopati",
+    "categoria": "PER I PROFESSIONISTI",
+    "descrizione": "Agenda, pazienti, prestazioni e report.",
+    "caratteristiche": [],
+    "prezzo": "",
+    "dettaglio": "",
+    "tema": "blu",
+    "simbolo": "✳",
+    "stato": "inactive"
+  },
+  {
+    "id": "primanota-pro",
+    "nome": "PrimaNota Pro",
+    "tipo": "Amministrazione e contabilità",
+    "categoria": "PER IL TUO LAVORO",
+    "descrizione": "Prima nota, conti finanziari e movimenti.",
+    "caratteristiche": [],
+    "prezzo": "",
+    "dettaglio": "",
+    "tema": "viola",
+    "simbolo": "≡",
+    "stato": "inactive"
+  },
+  {
+    "id": "hair-agenda-pro",
+    "nome": "Hair Agenda Pro",
+    "tipo": "Parrucchieri e saloni",
+    "categoria": "PER IL TUO SALONE",
+    "descrizione": "Agenda appuntamenti, clienti e trattamenti.",
+    "caratteristiche": [],
+    "prezzo": "",
+    "dettaglio": "",
+    "tema": "arancio",
+    "simbolo": "✂",
+    "stato": "inactive"
+  }
 ];
 
 function ArrowIcon() {
@@ -94,26 +192,31 @@ function ArrowIcon() {
 }
 
 function AppCardView({ app, index }: { app: AppCard; index: number }) {
+  const inactive = app.stato === "inactive";
   return (
-    <article id={app.id} className={[styles.appCard, styles[app.tema]].join(" ")}>
+    <article id={app.id} className={[styles.appCard, styles[app.tema], inactive ? styles.inactiveCard : ""].join(" ")}>
       <div className={styles.appTop}>
-        <div className={styles.iconBox} aria-hidden="true">{app.simbolo}</div>
-        <span className={styles.appState}>{app.stato === "play" ? "Su Google Play" : "Vendita in preparazione"}</span>
+        <div className={styles.iconBox}>
+          {inactive ? <span aria-hidden="true">{app.simbolo}</span> : <Image src={`/app-icons/${app.id}.webp`} alt={`Logo ${app.nome}`} width={88} height={88} className={styles.originalIcon} />}
+        </div>
+        <span className={styles.appState}>{inactive ? "Inattiva" : app.stato === "play" ? "Google Play" : "Distribuzione web"}</span>
       </div>
       <div className={styles.appBody}>
         <p className={styles.category}>{app.categoria}</p>
         <h3>{app.nome}</h3>
         <p className={styles.appType}>{app.tipo}</p>
         <p className={styles.appDescription}>{app.descrizione}</p>
-        <ul className={styles.features}>{app.caratteristiche.map((feature) => <li key={feature}><span aria-hidden="true">✓</span>{feature}</li>)}</ul>
+        {!inactive && <ul className={styles.features}>{app.caratteristiche.map(feature => <li key={feature}><span aria-hidden="true">✓</span>{feature}</li>)}</ul>}
       </div>
-      <div className={styles.appBottom}>
-        <div><span className={styles.price}>{app.prezzo}</span><span className={styles.priceDetail}>{app.dettaglio}</span></div>
-        {app.stato === "play"
-          ? <a className={styles.appLink} href="/il-mio-bilancio/brochure.pdf" target="_blank" rel="noopener noreferrer" aria-label="Apri la brochure di Il Mio Bilancio">Scopri l'app <ArrowIcon /></a>
-          : <span className={styles.inactiveLink} aria-label="Acquisto non ancora disponibile">Acquisto a breve</span>}
-      </div>
-      <span className={styles.cardNumber} aria-hidden="true">0{index + 1}</span>
+      {!inactive && <div className={styles.appBottom}>
+        <div><span className={styles.price}>{app.prezzo}</span><span className={styles.priceDetail}>{app.dettaglio}</span>
+          {app.extra && <span className={styles.extraPrice}>{app.extra}</span>}
+          {app.trial && <span className={styles.trial}>{app.trial}</span>}
+        </div>
+        {app.stato === "play" && app.store ? <a className={styles.storeButton} href={app.store} target="_blank" rel="noopener noreferrer">{app.search ? "Cerca su Google Play" : "Google Play"} <ArrowIcon /></a> : <div className={styles.pendingActions}><span className={styles.inactiveLink}>Acquisto web in preparazione</span><span className={styles.inactiveLink}>APK in preparazione</span></div>}
+      </div>}
+      {!inactive && <div className={styles.appResources}>{app.brochure && <a href={app.brochure} target="_blank" rel="noopener noreferrer">Brochure PDF</a>}{app.privacy && <a href={app.privacy} target="_blank" rel="noopener noreferrer">Privacy</a>}</div>}
+      <span className={styles.cardNumber} aria-hidden="true">{String(index + 1).padStart(2,"0")}</span>
     </article>
   );
 }
@@ -138,16 +241,16 @@ export default function CatalogoApp() {
           <div className={styles.heroCopy}>
             <p className={styles.eyebrow}><span className={styles.dot} /> ECOSISTEMA STUDIO MANAGER PRO</p>
             <h1>Le app giuste.<br /><em>Ogni giorno.</em></h1>
-            <p className={styles.heroLead}>Soluzioni pratiche per la salute, la gestione delle finanze e il lavoro. Semplici da usare, progettate per accompagnarti nelle attività che contano.</p>
+            <p className={styles.heroLead}>Sette applicazioni Android per organizzare i tuoi documenti, le finanze, i ricordi, la cucina e le attività quotidiane.</p>
             <a href="#applicazioni" className={styles.heroCta}>Esplora le applicazioni <ArrowIcon /></a>
             <p className={styles.heroNote}>Per smartphone e tablet Android · Realizzate in Italia</p>
           </div>
           <div className={styles.heroScene} aria-hidden="true">
             <div className={styles.orbitOne} /><div className={styles.orbitTwo} />
-            <div className={styles.sceneMain}><span className={styles.sceneHeader}>LE NOSTRE APP</span><span className={styles.sceneBig}>05</span><span className={styles.sceneCaption}>soluzioni per te</span></div>
-            <div className={[styles.sceneChip, styles.sceneChipOne].join(" ")}><span className={styles.chipHeart}>✚</span>MediMemo</div>
-            <div className={[styles.sceneChip, styles.sceneChipTwo].join(" ")}><span className={styles.chipFinance}>€</span>Il Mio Bilancio</div>
-            <div className={[styles.sceneChip, styles.sceneChipThree].join(" ")}><span className={styles.chipPro}>✳</span>FISIO PRO</div>
+            <div className={styles.sceneMain}><span className={styles.sceneHeader}>LE NOSTRE APP</span><span className={styles.sceneBig}>07</span><span className={styles.sceneCaption}>soluzioni per te</span></div>
+            <div className={[styles.sceneChip, styles.sceneChipOne].join(" ")}><Image src="/app-icons/medimemo.webp" alt="" width={28} height={28} />MediMemo</div>
+            <div className={[styles.sceneChip, styles.sceneChipTwo].join(" ")}><Image src="/app-icons/il-mio-bilancio.webp" alt="" width={28} height={28} />Il Mio Bilancio</div>
+            <div className={[styles.sceneChip, styles.sceneChipThree].join(" ")}><Image src="/app-icons/scatta-attacca.webp" alt="" width={28} height={28} />Scatta &amp; Attacca</div>
           </div>
         </div>
       </section>
@@ -155,18 +258,19 @@ export default function CatalogoApp() {
       <section className={styles.catalog} id="applicazioni">
         <div className={styles.sectionHead}>
           <div><p className={styles.kicker}>IL CATALOGO</p><h2>Scegli la tua applicazione.</h2></div>
-          <p>Ogni app nasce per un'esigenza concreta. Scopri le funzionalità e il modello di licenza previsto per ciascun prodotto.</p>
+          <p>Scegli tra le app in abbonamento su Google Play e le licenze una tantum previste per la distribuzione diretta dal sito.</p>
         </div>
         <div className={styles.appsGrid}>{applicazioni.map((app, index) => <AppCardView key={app.id} app={app} index={index} />)}</div>
-        <p className={styles.catalogNote}>I prezzi annuali indicati sono il listino previsto per la distribuzione diretta. I pagamenti, i download APK e l'attivazione delle licenze non sono ancora disponibili da questa pagina. Il Mio Bilancio continua a utilizzare i prezzi e le condizioni di Google Play.</p>
+        <p className={styles.catalogNote}>Il nuovo listino di Il Mio Bilancio sarà applicato dopo l'aggiornamento su Google Play; fino ad allora valgono i prezzi mostrati nello store. La vendita diretta, il download APK e l'attivazione delle licenze saranno disponibili dopo il rilascio del relativo sistema.</p>
+        <div className={styles.inactiveSection}><h2>Applicazioni inattive</h2><p>Non disponibili per acquisto o download.</p><div className={styles.appsGrid}>{inattive.map((app,index) => <AppCardView key={app.id} app={app} index={index+applicazioni.length} />)}</div></div>
       </section>
 
       <section className={styles.how} id="come-funziona">
-        <div className={styles.howIntro}><p className={styles.kicker}>LICENZE ANNUALI</p><h2>Una formula semplice.<br />Senza rinnovi automatici.</h2><p>Stiamo preparando un sistema di acquisto diretto con codice personale, valido per 12 mesi. Sarà attivato solo dopo il completamento dei controlli di pagamento e distribuzione.</p></div>
+        <div className={styles.howIntro}><p className={styles.kicker}>ACQUISTO E LICENZE</p><h2>Scegli la formula adatta a te.</h2><p>Le app in abbonamento utilizzano Google Play. Per le app con pagamento unico stiamo predisponendo la distribuzione diretta dal sito, senza rinnovi automatici.</p></div>
         <div className={styles.steps}>
-          <div><span>01</span><h3>Acquista</h3><p>Scegli l'app e completa il pagamento annuale quando il servizio sarà disponibile.</p></div>
-          <div><span>02</span><h3>Attiva</h3><p>Ricevi un codice personale e attiva l'app sul tuo dispositivo Android.</p></div>
-          <div><span>03</span><h3>Rinnova se vuoi</h3><p>Alla scadenza decidi tu se rinnovare. Nessun addebito automatico.</p></div>
+          <div><span>01</span><h3>Google Play</h3><p>Consulta la scheda dell'app, i prezzi effettivi e le condizioni dell'abbonamento.</p></div>
+          <div><span>02</span><h3>Acquisto diretto</h3><p>Le licenze una tantum saranno acquistabili dal sito quando il sistema di pagamento e attivazione sarà operativo.</p></div>
+          <div><span>03</span><h3>Installazione APK</h3><p>Scarica la versione Android ufficiale dal sito quando sarà disponibile. Le istruzioni di installazione accompagneranno il download.</p></div>
         </div>
       </section>
 
