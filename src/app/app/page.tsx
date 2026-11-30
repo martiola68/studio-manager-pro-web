@@ -12,7 +12,7 @@ type AppCard = {
  id:string; nome:string; tipo:string; categoria:string; descrizione:string;
  caratteristiche:string[]; prezzo:string; dettaglio:string;
  tema:"verde"|"blu"|"viola"|"arancio"|"ciano"; stato:"web"|"play"|"inactive";
- simbolo?:string; store?:string; search?:boolean; privacy?:string; brochure?:string; extra?:string; trial?:string;
+ simbolo?:string; store?:string; search?:boolean; privacy?:string; brochure?:string; extra?:string; trial?:string; apkEligible?:boolean; apkUrl?:string;
 };
 const applicazioni: AppCard[] = [
   {
@@ -44,9 +44,8 @@ const applicazioni: AppCard[] = [
       "Costi fissi e rate",
       "Riepiloghi e report"
     ],
-    "prezzo": "2,99 €/mese",
-    "dettaglio": "24,99 €/anno · abbonamento",
-    "extra": "Piano mensile con impegno iniziale di 6 mesi",
+    "prezzo": "0,99 €/mese",
+    "dettaglio": "9,99 €/anno · abbonamento",
     "trial": "7 giorni di prova",
     "tema": "ciano",
     "stato": "play",
@@ -70,8 +69,10 @@ const applicazioni: AppCard[] = [
     "extra": "Prezzo ordinario futuro: 15,99 €",
     "trial": "12 giorni di prova",
     "tema": "arancio",
-    "stato": "web",
-    "privacy": "/privacy-scatta-attacca.html"
+    "stato": "play",
+    "privacy": "/privacy-scatta-attacca.html",
+    "apkEligible": true,
+    "store": "https://play.google.com/store/apps/details?id=it.scattaattacca"
   },
   {
     "id": "smartfriend",
@@ -88,8 +89,10 @@ const applicazioni: AppCard[] = [
     "dettaglio": "Acquisto una tantum",
     "trial": "14 giorni di prova",
     "tema": "blu",
-    "stato": "web",
-    "privacy": "/privacy/smartfriend"
+    "stato": "play",
+    "privacy": "/privacy/smartfriend",
+    "apkEligible": true,
+    "store": "https://play.google.com/store/apps/details?id=it.studiomanagerpro.smartfriend"
   },
   {
     "id": "menulando",
@@ -106,8 +109,10 @@ const applicazioni: AppCard[] = [
     "dettaglio": "Acquisto una tantum",
     "trial": "14 giorni di prova",
     "tema": "blu",
-    "stato": "web",
-    "privacy": "/privacy-menulando.html"
+    "stato": "play",
+    "privacy": "/privacy-menulando.html",
+    "apkEligible": true,
+    "store": "https://play.google.com/store/apps/details?id=it.menulando.app"
   },
   {
     "id": "medimemo",
@@ -124,7 +129,8 @@ const applicazioni: AppCard[] = [
     "dettaglio": "Acquisto una tantum · solo web",
     "tema": "verde",
     "stato": "web",
-    "privacy": "/privacy-medimemo.html"
+    "privacy": "/privacy-medimemo.html",
+    "apkEligible": true
   },
   {
     "id": "rate-fisco",
@@ -137,8 +143,8 @@ const applicazioni: AppCard[] = [
       "Scadenze, pagamenti e residui",
       "Promemoria e simulazioni"
     ],
-    "prezzo": "2,50 €/mese",
-    "dettaglio": "25,00 €/anno · abbonamento",
+    "prezzo": "0,99 €/mese",
+    "dettaglio": "9,99 €/anno · abbonamento",
     "trial": "14 giorni di prova",
     "tema": "blu",
     "stato": "play",
@@ -200,7 +206,7 @@ function AppCardView({ app, index }: { app: AppCard; index: number }) {
         <div className={styles.iconBox}>
           {inactive ? <span aria-hidden="true">{app.simbolo}</span> : <Image src={`/app-icons/${app.id}.webp`} alt={`Logo ${app.nome}`} width={88} height={88} className={styles.originalIcon} />}
         </div>
-        <span className={styles.appState}>{inactive ? "Inattiva" : app.stato === "play" ? "Google Play" : "Distribuzione web"}</span>
+        <span className={styles.appState}>{inactive ? "Inattiva" : app.stato === "play" ? (app.apkEligible ? "Google Play + APK" : "Google Play") : "Solo web"}</span>
       </div>
       <div className={styles.appBody}>
         <p className={styles.category}>{app.categoria}</p>
@@ -214,7 +220,11 @@ function AppCardView({ app, index }: { app: AppCard; index: number }) {
           {app.extra && <span className={styles.extraPrice}>{app.extra}</span>}
           {app.trial && <span className={styles.trial}>{app.trial}</span>}
         </div>
-        {app.stato === "play" && app.store ? <a className={styles.storeButton} href={app.store} target="_blank" rel="noopener noreferrer">{app.search ? "Cerca su Google Play" : "Google Play"} <ArrowIcon /></a> : <div className={styles.pendingActions}><span className={styles.inactiveLink}>Acquisto web in preparazione</span><span className={styles.inactiveLink}>APK in preparazione</span></div>}
+        <div className={styles.pendingActions}>
+          {app.stato === "play" && app.store && <a className={styles.storeButton} href={app.store} target="_blank" rel="noopener noreferrer">{app.apkEligible ? "Acquista su Google Play" : "Google Play"} <ArrowIcon /></a>}
+          {app.stato === "web" && <span className={styles.inactiveLink}>Acquisto web in preparazione</span>}
+          {app.apkEligible && (app.apkUrl ? <a className={styles.storeButton} href={app.apkUrl} download>Scarica APK <ArrowIcon /></a> : <span className={styles.inactiveLink} aria-disabled="true">Scarica APK · in preparazione</span>)}
+        </div>
       </div>}
       {!inactive && <div className={styles.appResources}>{app.brochure && <a href={app.brochure} target="_blank" rel="noopener noreferrer">Brochure PDF</a>}{app.privacy && <a href={app.privacy} target="_blank" rel="noopener noreferrer">Privacy</a>}</div>}
       <span className={styles.cardNumber} aria-hidden="true">{String(index + 1).padStart(2,"0")}</span>
@@ -259,19 +269,19 @@ export default function CatalogoApp() {
       <section className={styles.catalog} id="applicazioni">
         <div className={styles.sectionHead}>
           <div><p className={styles.kicker}>IL CATALOGO</p><h2>Scegli la tua applicazione.</h2></div>
-          <p>Scegli tra le app in abbonamento su Google Play e le licenze una tantum previste per la distribuzione diretta dal sito.</p>
+          <p>App Android in abbonamento o con acquisto una tantum su Google Play. Per le licenze una tantum è prevista anche la distribuzione APK; MediMemo è distribuita esclusivamente dal sito.</p>
         </div>
         <div className={styles.appsGrid}>{applicazioni.map((app, index) => <AppCardView key={app.id} app={app} index={index} />)}</div>
-        <p className={styles.catalogNote}>I prezzi degli abbonamenti si riferiscono al listino italiano; valgono le condizioni e i prezzi mostrati su Google Play al momento dell’acquisto. La vendita diretta, il download APK e l'attivazione delle licenze saranno disponibili dopo il rilascio del relativo sistema.</p>
+        <p className={styles.catalogNote}>Prezzi di listino italiani previsti per il rilascio. Su Google Play valgono i prezzi e le condizioni effettivamente mostrati al momento dell’acquisto. I collegamenti allo store possono non essere ancora attivi. I download APK e l’acquisto diretto saranno abilitati dopo la pubblicazione delle versioni commerciali e del sistema di licenza.</p>
         <div className={styles.inactiveSection}><h2>Applicazioni inattive</h2><p>Non disponibili per acquisto o download.</p><div className={styles.appsGrid}>{inattive.map((app,index) => <AppCardView key={app.id} app={app} index={index+applicazioni.length} />)}</div></div>
       </section>
 
       <section className={styles.how} id="come-funziona">
-        <div className={styles.howIntro}><p className={styles.kicker}>ACQUISTO E LICENZE</p><h2>Scegli la formula adatta a te.</h2><p>Le app in abbonamento utilizzano Google Play. Per le app con pagamento unico stiamo predisponendo la distribuzione diretta dal sito, senza rinnovi automatici.</p></div>
+        <div className={styles.howIntro}><p className={styles.kicker}>ACQUISTO E LICENZE</p><h2>Scegli la formula adatta a te.</h2><p>Gli abbonamenti sono disponibili esclusivamente tramite Google Play. Le app con pagamento unico saranno acquistabili su Google Play (eccetto MediMemo) e potranno essere distribuite anche tramite APK dal sito, senza rinnovi automatici.</p></div>
         <div className={styles.steps}>
-          <div><span>01</span><h3>Google Play</h3><p>Consulta la scheda dell'app, i prezzi effettivi e le condizioni dell'abbonamento.</p></div>
-          <div><span>02</span><h3>Acquisto diretto</h3><p>Le licenze una tantum saranno acquistabili dal sito quando il sistema di pagamento e attivazione sarà operativo.</p></div>
-          <div><span>03</span><h3>Installazione APK</h3><p>Scarica la versione Android ufficiale dal sito quando sarà disponibile. Le istruzioni di installazione accompagneranno il download.</p></div>
+          <div><span>01</span><h3>Google Play</h3><p>Consulta la scheda dell’app, i prezzi effettivi e le condizioni di acquisto o abbonamento.</p></div>
+          <div><span>02</span><h3>Acquisto diretto</h3><p>MediMemo sarà acquistabile esclusivamente dal sito. Per le altre app una tantum è prevista anche la distribuzione diretta con licenza commerciale.</p></div>
+          <div><span>03</span><h3>Installazione APK</h3><p>Il download APK è riservato alle app con acquisto una tantum. Sarà attivato quando saranno disponibili le versioni commerciali ufficiali e le istruzioni di installazione.</p></div>
         </div>
       </section>
 
