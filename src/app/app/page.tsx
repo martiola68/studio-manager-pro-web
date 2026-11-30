@@ -1,7 +1,5 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { existsSync } from "node:fs";
-import { join } from "node:path";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -14,7 +12,7 @@ type AppCard = {
  id:string; nome:string; tipo:string; categoria:string; descrizione:string;
  caratteristiche:string[]; prezzo:string; dettaglio:string;
  tema:"verde"|"blu"|"viola"|"arancio"|"ciano"; stato:"web"|"play"|"inactive";
- simbolo?:string; store?:string; search?:boolean; privacy?:string; brochure?:string; extra?:string; trial?:string; apkEligible?:boolean; apkUrl?:string;
+ simbolo?:string; store?:string; search?:boolean; privacy?:string; brochure?:string; video?:string; extra?:string; trial?:string; apkEligible?:boolean; apkUrl?:string;
 };
 const applicazioni: AppCard[] = [
   {
@@ -33,7 +31,9 @@ const applicazioni: AppCard[] = [
     "tema": "blu",
     "stato": "play",
     "store": "https://play.google.com/store/apps/details?id=it.ildoxdigitale.app",
-    "privacy": "/privacy-il-dox-digitale.html"
+    "privacy": "/privacy-il-dox-digitale.html",
+    "brochure": "/app-media/il-dox-digitale/brochure.pdf",
+    "video": "/app-media/il-dox-digitale/spot.mp4"
   },
   {
     "id": "il-mio-bilancio",
@@ -74,7 +74,9 @@ const applicazioni: AppCard[] = [
     "stato": "play",
     "privacy": "/privacy-scatta-attacca.html",
     "apkEligible": true,
-    "store": "https://play.google.com/store/apps/details?id=it.scattaattacca"
+    "store": "https://play.google.com/store/apps/details?id=it.scattaattacca",
+    "brochure": "/app-media/scatta-attacca/brochure.pdf",
+    "video": "/app-media/scatta-attacca/spot.mp4"
   },
   {
     "id": "smartfriend",
@@ -94,7 +96,9 @@ const applicazioni: AppCard[] = [
     "stato": "play",
     "privacy": "/privacy/smartfriend",
     "apkEligible": true,
-    "store": "https://play.google.com/store/apps/details?id=it.studiomanagerpro.smartfriend"
+    "store": "https://play.google.com/store/apps/details?id=it.studiomanagerpro.smartfriend",
+    "brochure": "/app-media/smartfriend/brochure.jpg",
+    "video": "/app-media/smartfriend/spot.mp4"
   },
   {
     "id": "menulando",
@@ -114,7 +118,8 @@ const applicazioni: AppCard[] = [
     "stato": "play",
     "privacy": "/privacy-menulando.html",
     "apkEligible": true,
-    "store": "https://play.google.com/store/apps/details?id=it.menulando.app"
+    "store": "https://play.google.com/store/apps/details?id=it.menulando.app",
+    "brochure": "/app-media/menulando/brochure.pdf"
   },
   {
     "id": "medimemo",
@@ -132,7 +137,8 @@ const applicazioni: AppCard[] = [
     "tema": "verde",
     "stato": "web",
     "privacy": "/privacy-medimemo.html",
-    "apkEligible": true
+    "apkEligible": true,
+    "brochure": "/app-media/medimemo/brochure.pdf"
   },
   {
     "id": "rate-fisco",
@@ -205,10 +211,8 @@ function GooglePlayIcon() {
 }
 function AppCardView({ app, index }: { app: AppCard; index: number }) {
   const inactive = app.stato === "inactive";
-  const mediaBase = "/app-media/" + app.id;
-  const available = (url: string) => existsSync(join(process.cwd(), "public", url.replace(/^\//, "")));
-  const brochure = available(mediaBase + "/brochure.pdf") ? mediaBase + "/brochure.pdf" : available(mediaBase + "/brochure.jpg") ? mediaBase + "/brochure.jpg" : app.brochure;
-  const video = available(mediaBase + "/spot.mp4") ? mediaBase + "/spot.mp4" : undefined;
+  const brochure = app.brochure;
+  const video = app.video;
   return (
     <article id={app.id} className={[styles.appCard, styles[app.tema], inactive ? styles.inactiveCard : ""].join(" ")}>
       <div className={styles.appTop}>
