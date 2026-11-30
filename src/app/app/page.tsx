@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -198,8 +200,15 @@ function ArrowIcon() {
   return <svg aria-hidden="true" viewBox="0 0 24 24" width="18" height="18" fill="none"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>;
 }
 
+function GooglePlayIcon() {
+  return <svg aria-hidden="true" viewBox="0 0 24 24" width="21" height="21" focusable="false"><path fill="#00D0FF" d="M3.3 2.2 14 12 3.3 21.8c-.5-.4-.8-1-.8-1.8V4c0-.8.3-1.4.8-1.8Z"/><path fill="#35D57A" d="m3.3 2.2 13.9 7.5L14 12 3.3 2.2Z"/><path fill="#FFCF45" d="m17.2 9.7 3.5 1.9c.9.5.9 1.3 0 1.8l-3.5 1.9L14 12l3.2-2.3Z"/><path fill="#FF5364" d="M3.3 21.8 14 12l3.2 3.3-12.5 6.8c-.5.3-1 .2-1.4-.3Z"/></svg>;
+}
 function AppCardView({ app, index }: { app: AppCard; index: number }) {
   const inactive = app.stato === "inactive";
+  const mediaBase = "/app-media/" + app.id;
+  const available = (url: string) => existsSync(join(process.cwd(), "public", url.replace(/^\//, "")));
+  const brochure = available(mediaBase + "/brochure.pdf") ? mediaBase + "/brochure.pdf" : available(mediaBase + "/brochure.jpg") ? mediaBase + "/brochure.jpg" : app.brochure;
+  const video = available(mediaBase + "/spot.mp4") ? mediaBase + "/spot.mp4" : undefined;
   return (
     <article id={app.id} className={[styles.appCard, styles[app.tema], inactive ? styles.inactiveCard : ""].join(" ")}>
       <div className={styles.appTop}>
@@ -221,12 +230,16 @@ function AppCardView({ app, index }: { app: AppCard; index: number }) {
           {app.trial && <span className={styles.trial}>{app.trial}</span>}
         </div>
         <div className={styles.pendingActions}>
-          {app.stato === "play" && app.store && <a className={styles.storeButton} href={app.store} target="_blank" rel="noopener noreferrer">{app.apkEligible ? "Acquista su Google Play" : "Google Play"} <ArrowIcon /></a>}
-          {app.stato === "web" && <span className={styles.inactiveLink}>Acquisto web in preparazione</span>}
-          {app.apkEligible && (app.apkUrl ? <a className={styles.storeButton} href={app.apkUrl} download>Scarica APK <ArrowIcon /></a> : <span className={styles.inactiveLink} aria-disabled="true">Scarica APK · in preparazione</span>)}
+          {app.stato === "play" && app.store && <a className={styles.storeButton} href={app.store} target="_blank" rel="noopener noreferrer"><GooglePlayIcon /> Google Play</a>}
+          {app.stato === "web" && <span className={styles.inactiveLink} aria-disabled="true">Acquista online <small>In preparazione</small></span>}
+          {app.apkEligible && (app.apkUrl ? <a className={styles.storeButton} href={app.apkUrl} download>Scarica APK <ArrowIcon /></a> : <span className={styles.inactiveLink} aria-disabled="true">Scarica APK <small>In preparazione</small></span>)}
         </div>
       </div>}
-      {!inactive && <div className={styles.appResources}>{app.brochure && <a href={app.brochure} target="_blank" rel="noopener noreferrer">Brochure PDF</a>}{app.privacy && <a href={app.privacy} target="_blank" rel="noopener noreferrer">Privacy</a>}</div>}
+      {!inactive && <div className={styles.appResources}>
+        {brochure && <a className={styles.mediaButton} href={brochure} target="_blank" rel="noopener noreferrer"><span aria-hidden="true">▤</span> Brochure</a>}
+        {video && <details className={styles.videoDetails}><summary className={styles.mediaButton}><span aria-hidden="true">▶</span> Video promozionale</summary><video className={styles.appVideo} controls playsInline preload="none" aria-label={"Video promozionale di " + app.nome}><source src={video} type="video/mp4"/><a href={video}>Apri il video</a></video></details>}
+        {app.privacy && <a className={styles.privacyLink} href={app.privacy} target="_blank" rel="noopener noreferrer">Privacy</a>}
+      </div>}
       <span className={styles.cardNumber} aria-hidden="true">{String(index + 1).padStart(2,"0")}</span>
     </article>
   );
