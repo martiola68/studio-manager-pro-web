@@ -65,8 +65,8 @@ const applicazioni: AppCard[] = [
       "Video Maker opzionale"
     ],
     "prezzo": "12,99 €",
-    "dettaglio": "Acquisto una tantum · prezzo di lancio",
-    "extra": "Video Maker opzionale: 4,99 € una tantum",
+    "dettaglio": "Prezzo promozionale · acquisto una tantum",
+    "extra": "Prezzo ordinario futuro: 15,99 € · Video Maker opzionale: 4,99 € una tantum",
     "trial": "12 giorni di prova",
     "tema": "arancio",
     "stato": "web",
