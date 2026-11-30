@@ -44,12 +44,13 @@ const applicazioni: AppCard[] = [
       "Costi fissi e rate",
       "Riepiloghi e report"
     ],
-    "prezzo": "0,99 €/mese",
-    "dettaglio": "9,99 €/anno · nuovo listino previsto",
+    "prezzo": "2,99 €/mese",
+    "dettaglio": "24,99 €/anno · abbonamento",
+    "extra": "Piano mensile con impegno iniziale di 6 mesi",
+    "trial": "7 giorni di prova",
     "tema": "ciano",
     "stato": "play",
-    "store": "https://play.google.com/store/search?q=Il%20Mio%20Bilancio&c=apps",
-    "search": true,
+    "store": "https://play.google.com/store/apps/details?id=com.ilmio.bilancio",
     "privacy": "/privacy-il-mio-bilancio.html",
     "brochure": "/il-mio-bilancio/brochure.pdf"
   },
@@ -65,8 +66,8 @@ const applicazioni: AppCard[] = [
       "Video Maker opzionale"
     ],
     "prezzo": "12,99 €",
-    "dettaglio": "Prezzo promozionale · acquisto una tantum",
-    "extra": "Prezzo ordinario futuro: 15,99 € · Video Maker opzionale: 4,99 € una tantum",
+    "dettaglio": "Prezzo di lancio · acquisto una tantum",
+    "extra": "Prezzo ordinario futuro: 15,99 €",
     "trial": "12 giorni di prova",
     "tema": "arancio",
     "stato": "web",
@@ -261,7 +262,7 @@ export default function CatalogoApp() {
           <p>Scegli tra le app in abbonamento su Google Play e le licenze una tantum previste per la distribuzione diretta dal sito.</p>
         </div>
         <div className={styles.appsGrid}>{applicazioni.map((app, index) => <AppCardView key={app.id} app={app} index={index} />)}</div>
-        <p className={styles.catalogNote}>Il nuovo listino di Il Mio Bilancio sarà applicato dopo l'aggiornamento su Google Play; fino ad allora valgono i prezzi mostrati nello store. La vendita diretta, il download APK e l'attivazione delle licenze saranno disponibili dopo il rilascio del relativo sistema.</p>
+        <p className={styles.catalogNote}>I prezzi degli abbonamenti si riferiscono al listino italiano; valgono le condizioni e i prezzi mostrati su Google Play al momento dell’acquisto. La vendita diretta, il download APK e l'attivazione delle licenze saranno disponibili dopo il rilascio del relativo sistema.</p>
         <div className={styles.inactiveSection}><h2>Applicazioni inattive</h2><p>Non disponibili per acquisto o download.</p><div className={styles.appsGrid}>{inattive.map((app,index) => <AppCardView key={app.id} app={app} index={index+applicazioni.length} />)}</div></div>
       </section>
 
